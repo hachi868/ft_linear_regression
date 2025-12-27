@@ -1,33 +1,40 @@
 #!/usr/bin/env python3
-"""
-Predict car price based on mileage using trained linear regression model.
-"""
-
+from utils import estimate_price
 import json
 import os
 
+def load_model(model_path='models/model.json'):
+    if not os.path.exists(model_path):
+        return 0.0, 0.0
+    with open(model_path, 'r') as f:
+        model = json.load(f)
+    return model['theta0'], model['theta1']
 
-def load_model(filename='model.json'):
-    """Load model parameters from file."""
-    # TODO: model.jsonが存在しない場合は theta0=0, theta1=0 を返す
-    # TODO: 存在する場合はJSONファイルを読み込んでtheta0, theta1を返す
-    pass
-
-
-def estimate_price(mileage, theta0, theta1):
-    """Estimate price using linear hypothesis."""
-    # TODO: estimatePrice(mileage) = θ0 + (θ1 * mileage) を実装
-    pass
-
+def display_result(price):
+    if price < 0:
+        print(f"[Warning] Estimated price is negative: {price:.2f}")
+        print("This suggests the mileage is outside the training data range.")
+        print(f"Displaying as: 0.00 (no value)")
+        return
+    print(f"Estimated price: {price:.2f}")
 
 def main():
-    """Main prediction function."""
-    # TODO: load_model()でモデルを読み込む
-    # TODO: ユーザーからマイレージを入力として受け取る
-    # TODO: estimate_price()で価格を計算
-    # TODO: 結果を表示
-    pass
+    theta0, theta1 = load_model()
 
+    if theta0 == 0 and theta1 == 0:
+        print(f"Model has not been trained yet.")
+        return
+
+    try:
+        mileage = float(input("Enter the mileage (km): "))
+    except ValueError:
+        print(f"Error: Please enter a valid number for mileage.")
+        return
+
+    try:
+        display_result(estimate_price(mileage, theta0, theta1))
+    except (ValueError, TypeError) as e:
+        print(f"Error: {e}")
 
 if __name__ == '__main__':
     main()
