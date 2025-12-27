@@ -1,6 +1,8 @@
 [project]
 name = "ft-linear-regression"
 version = "0.1.0"
-description = "Add your description here"
+description = "Linear regression with gradient descent for car price prediction"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.10.0",
+]
