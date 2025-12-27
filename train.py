@@ -57,6 +57,9 @@ def train_model(mileages, prices, learning_rate=0.1, iterations=1000):
         theta0 -= tmp_theta0
         theta1 -= tmp_theta1
 
+        # if iteration % 100 == 0:
+        #     print(f"Iteration {iteration}/{iterations}")
+
     # Denormalize to original scale
     range_mileage = max_mileage - min_mileage
     range_price = max_price - min_price
@@ -77,9 +80,11 @@ def save_model(theta0, theta1, model_path='models/model.json'):
          json.dump(model, f)
 
 def main():
+    print("Training model...")
     mileages, prices = load_data()
     theta0, theta1 = train_model(mileages, prices)
     save_model(theta0, theta1)
+    print(f"Complete! theta0={theta0:.2f}, theta1={theta1:.6f}")  # 最終結果
 
 if __name__ == '__main__':
     main()
