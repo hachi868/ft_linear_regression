@@ -5,7 +5,7 @@ import json
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from predict import load_model
+from utils import load_model
 
 class TestLoadModel(unittest.TestCase):
     def test_load_nonexistent_model(self):
@@ -31,7 +31,6 @@ class TestLoadModel(unittest.TestCase):
         finally:
             if os.path.exists(test_model_path):
                 os.remove(test_model_path)
-
 
 if __name__ == '__main__':
     unittest.main()

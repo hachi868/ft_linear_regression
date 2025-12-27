@@ -1,19 +1,7 @@
 #!/usr/bin/env python3
-import csv
 import json
 import os
-from utils import estimate_price
-
-def load_data(data_path='data/data.csv'):
-    mileages = []
-    prices = []
-
-    with open(data_path, 'r') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            mileages.append(float(row['km']))
-            prices.append(float(row['price']))
-    return mileages, prices
+from utils import estimate_price, load_data
 
 def normalize(values):
     normalized_val = []

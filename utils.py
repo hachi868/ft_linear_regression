@@ -1,4 +1,7 @@
 import math
+import csv
+import json
+import os
 
 def estimate_price(mileage, theta0, theta1):
     # check isNum
@@ -16,3 +19,23 @@ def estimate_price(mileage, theta0, theta1):
         raise ValueError("Mileage cannot be negative")
 
     return theta0 + ( theta1 * mileage )
+
+def load_data(data_path='data/data.csv'):
+    """Load training data from CSV file."""
+    mileages = []
+    prices = []
+
+    with open(data_path, 'r') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            mileages.append(float(row['km']))
+            prices.append(float(row['price']))
+    return mileages, prices
+
+def load_model(model_path='models/model.json'):
+    """Load trained model parameters from JSON file."""
+    if not os.path.exists(model_path):
+        return 0.0, 0.0
+    with open(model_path, 'r') as f:
+        model = json.load(f)
+    return model['theta0'], model['theta1']

@@ -8,7 +8,8 @@ import os
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from train import load_data, train_model
+from utils import load_data
+from train import train_model
 
 
 class TestTrain(unittest.TestCase):

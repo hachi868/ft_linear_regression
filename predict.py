@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-from utils import estimate_price
-import json
-import os
-
-def load_model(model_path='models/model.json'):
-    if not os.path.exists(model_path):
-        return 0.0, 0.0
-    with open(model_path, 'r') as f:
-        model = json.load(f)
-    return model['theta0'], model['theta1']
+from utils import estimate_price, load_model
 
 def display_result(price):
     if price < 0:
