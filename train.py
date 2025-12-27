@@ -35,11 +35,13 @@ def train_model(mileages, prices, learning_rate=0.1, iterations=1000):
         # Accumulate errors across all data points
         for i in range(len_data):
             diff = estimate_price(norm_mileages[i], theta0, theta1) - norm_prices[i]
-            tmp_theta0 += diff
-            tmp_theta1 += diff * norm_mileages[i]
+            tmp_theta0 += diff # pdf: Σ(diff)
+            tmp_theta1 += diff * norm_mileages[i] # pdf: Σ(diff × mileage)
 
         # Calculate average and apply learning rate
+        # pdf:  tmpθ0 = learningRate × (1/m) × Σ(...)
         tmp_theta0 *= learning_rate * (1 / len_data)
+        # pdf:  tmpθ1 = learningRate × (1/m) × Σ(...)
         tmp_theta1 *= learning_rate * (1 / len_data)
         # Simultaneous update
         theta0 -= tmp_theta0
